@@ -1,5 +1,5 @@
 :root {
-  --bg: #f6f7f9;
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --ink: #111827;
   --muted: #4b5563;
@@ -7,6 +7,7 @@
   --navy: #1e2359;
   --green: #61b82e;
   --cyan: #18a0fb;
+  --dot: rgba(30, 35, 89, 0.16);
 }
 
 * {
@@ -17,36 +18,12 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
-  position: relative;
-}
-
-/* Cantos gráficos inspirados nas artes */
-.bg-accent {
-  position: fixed;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bg-accent--top {
-  top: -80px;
-  right: -80px;
-  width: 340px;
-  height: 220px;
-  background: linear-gradient(135deg, var(--navy) 55%, var(--magenta) 55%);
-  border-bottom-left-radius: 140px;
-}
-
-.bg-accent--bottom {
-  bottom: -90px;
-  left: -70px;
-  width: 320px;
-  height: 200px;
-  background: linear-gradient(35deg, var(--green) 52%, var(--navy) 52%);
-  border-top-right-radius: 140px;
 }
 
 .topbar {
@@ -54,10 +31,11 @@ body {
   z-index: 2;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 32px;
+  padding: 22px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .brand {
@@ -67,7 +45,7 @@ body {
 }
 
 .brand strong {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   color: var(--navy);
   letter-spacing: -0.03em;
 }
@@ -82,26 +60,27 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .nav-btn {
-  background: transparent;
-  border: none;
-  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
   transition: 0.2s;
 }
 
 .nav-btn:hover,
 .nav-btn.active {
-  color: var(--navy);
-  background: rgba(30, 35, 89, 0.08);
+  color: #ffffff;
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .layout {
@@ -109,35 +88,36 @@ body {
   z-index: 1;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 32px 48px;
+  padding: 8px 32px 40px;
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 390px 1fr;
   gap: 24px;
   align-items: center;
-  min-height: calc(100vh - 96px);
+  min-height: calc(100vh - 88px);
 }
 
 .hud-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .badge {
   display: inline-block;
   width: fit-content;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--navy);
-  background: #ffffff;
+  background: var(--surface);
+  border-left: 3px solid var(--magenta);
   padding: 6px 12px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
 }
 
 .hud-panel h1 {
-  font-size: 2.6rem;
+  font-size: 2.45rem;
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
@@ -147,9 +127,18 @@ body {
 }
 
 .hud-panel p {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--muted);
+}
+
+.hint-box {
+  font-size: 0.84rem;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed rgba(30, 35, 89, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
 }
 
 .steps-pills {
@@ -160,14 +149,18 @@ body {
 
 .pill {
   border: 1px solid #d1d5db;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: 999px;
   cursor: pointer;
   transition: 0.2s;
+}
+
+.pill:hover {
+  border-color: var(--cyan);
 }
 
 .pill.active {
@@ -180,16 +173,17 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 4px;
+  flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 .ctrl-btn {
   border: 1px solid #d1d5db;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font-weight: 600;
-  font-size: 0.92rem;
-  padding: 11px 16px;
+  font-size: 0.9rem;
+  padding: 10px 16px;
   border-radius: 999px;
   cursor: pointer;
   transition: 0.2s;
@@ -205,19 +199,27 @@ body {
   color: #ffffff;
 }
 
+.ctrl-btn--accent {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
 .disclaimer {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: #6b7280;
 }
 
 .stage-wrapper {
   position: relative;
   width: 100%;
-  height: 540px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 28px;
-  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+  height: 560px;
+  background-color: rgba(255, 255, 255, 0.65);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.07);
   overflow: hidden;
 }
 
@@ -227,24 +229,45 @@ body {
   display: block;
 }
 
+.hover-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: 0.18s;
+  pointer-events: none;
+}
+
+.hover-label.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .hotspot-card {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 20px;
   max-width: 280px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 14px 16px;
-  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
-  border-left: 4px solid var(--green);
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.1);
+  border-left: 4px solid var(--cyan);
 }
 
 .hotspot-tag {
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--cyan);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 4px;
@@ -252,7 +275,7 @@ body {
 
 .hotspot-card strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   margin-bottom: 4px;
 }
 
@@ -267,6 +290,6 @@ body {
     grid-template-columns: 1fr;
   }
   .stage-wrapper {
-    height: 420px;
+    height: 430px;
   }
 }
