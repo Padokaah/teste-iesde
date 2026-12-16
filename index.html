@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IESDE Pós-Graduação — Material Didático</title>
+  <title>IESDE Pós-Graduação — Nossos Materiais</title>
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">
     {
@@ -15,16 +15,13 @@
   </script>
 </head>
 <body>
-  <div class="bg-accent bg-accent--top"></div>
-  <div class="bg-accent bg-accent--bottom"></div>
-
   <header class="topbar">
     <div class="brand">
       <strong>IESDE</strong>
       <span>PÓS-GRADUAÇÃO</span>
     </div>
     <nav class="nav-links">
-      <button class="nav-btn" data-step="0">Material Real</button>
+      <button class="nav-btn active" data-step="0">Nossos Materiais</button>
       <button class="nav-btn" data-step="1">Plano de Estudos</button>
       <button class="nav-btn" data-step="2">Vídeo &amp; Capítulo</button>
       <button class="nav-btn" data-step="3">Do Seu Jeito</button>
@@ -33,30 +30,36 @@
 
   <main class="layout">
     <section class="hud-panel">
-      <div class="badge" id="step-badge">MATERIAL DIDÁTICO EXCLUSIVO</div>
-      <h1 id="step-title">Material Completo.<br /><span>Do Seu Jeito.</span></h1>
+      <div class="badge" id="step-badge">CATÁLOGO · NOSSOS MATERIAIS</div>
+      <h1 id="step-title">Nossos<br /><span>Materiais.</span></h1>
       <p id="step-desc">
-        Livro impresso, videoaulas e plataforma digital integrados capítulo a capítulo,
-        disponíveis desde o primeiro dia de curso.
+        Clique em um dos livros em destaque para abrir o material e folhear os capítulos
+        integrados com videoaulas e plataforma digital.
       </p>
+
+      <div class="hint-box" id="hint-box">
+        Passe o mouse ou clique em um dos <strong>3 livros</strong> na cena para abrir e folhear.
+      </div>
 
       <div class="steps-pills" id="steps-pills"></div>
 
       <div class="controls">
-        <button id="btn-prev" class="ctrl-btn" aria-label="Página anterior">&larr;</button>
-        <button id="btn-next" class="ctrl-btn ctrl-btn--primary">Folhear página &rarr;</button>
+        <button id="btn-catalog" class="ctrl-btn ctrl-btn--accent" style="display: none;">&larr; Ver 3 livros</button>
+        <button id="btn-prev" class="ctrl-btn" aria-label="Etapa anterior">&larr;</button>
+        <button id="btn-next" class="ctrl-btn ctrl-btn--primary">Abrir e folhear &rarr;</button>
       </div>
 
       <small class="disclaimer">*As disciplinas exibidas são exemplos e podem variar conforme o curso.</small>
     </section>
 
     <section class="stage-wrapper">
+      <div class="hover-label" id="hover-label">Clique para abrir</div>
       <canvas id="webgl-canvas"></canvas>
 
       <div class="hotspot-card" id="hotspot-card">
-        <span class="hotspot-tag" id="hotspot-tag">Capítulo 1.3</span>
-        <strong id="hotspot-title">Videoaula integrada</strong>
-        <p id="hotspot-text">Cada capítulo conta com aula em vídeo correspondente via QR Code ou plataforma.</p>
+        <span class="hotspot-tag" id="hotspot-tag">Nossos Materiais</span>
+        <strong id="hotspot-title">Selecione um livro</strong>
+        <p id="hotspot-text">Cada obra reúne conteúdo impresso, aulas em vídeo e ambiente digital.</p>
       </div>
     </section>
   </main>
