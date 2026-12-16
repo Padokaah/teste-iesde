@@ -1,49 +1,58 @@
 export const SITE_CONFIG = {
-  glbPath: "./iesde-livros.glb",
+  // Ajuste para "./Untitled.glb" se o nome no repositório for Untitled.glb
+  glbPath: "./Untitled.glb",
 
-  // Cores aplicadas aos materiais do GLB caso você ainda não tenha colocado texturas
   catalogColors: {
     Capa_Esq: "#1e2359",
     Capa_Centro: "#e1146b",
     Capa_Dir: "#61b82e",
   },
 
-  // Texturas opcionais (descomente e aponte para suas imagens quando quiser aplicar capas/páginas)
-  textures: {
-    // Capa_Esq: "./assets/capa-anatomia.jpg",
-    // Capa_Centro: "./assets/capa-educacao-especial.jpg",
-    // Capa_Dir: "./assets/capa-educacao-ambiental.jpg",
-    // Pagina_Esq: "./assets/pagina-esq.jpg",
-    // Pagina_Dir: "./assets/pagina-dir.jpg",
-    // Pagina_Folhear_1: "./assets/folha-1.jpg",
-    // Pagina_Folhear_2: "./assets/folha-2.jpg",
+  // Mapeia o clique em cada livro do catálogo para uma etapa/leitura do livro aberto
+  bookActions: {
+    Livro_Catalogo_1: {
+      hoverText: "Material 01 · Clique para abrir e folhear",
+      targetStep: 1,
+    },
+    Livro_Catalogo_2: {
+      hoverText: "Material 02 · Clique para abrir e folhear",
+      targetStep: 2,
+    },
+    Livro_Catalogo_3: {
+      hoverText: "Material 03 · Clique para abrir e folhear",
+      targetStep: 3,
+    },
   },
 
   steps: [
     {
-      label: "1. Material Real",
-      badge: "CATÁLOGO E ACERVO",
-      title: "Material",
-      highlight: "Real e Completo.",
+      label: "0. Nossos Materiais",
+      badge: "CATÁLOGO · NOSSOS MATERIAIS",
+      title: "Nossos",
+      highlight: "Materiais.",
       description:
         "Livros impressos produzidos para cada disciplina, com videoaulas e plataforma digital disponíveis desde o primeiro dia.",
-      camera: { pos: [-0.08, 0.72, 0.78], target: [-0.08, 0.02, 0.0] },
+      hint: "Passe o mouse ou clique em um dos <strong>3 livros</strong> na cena para abrir e folhear.",
+      showCatalog: true,
+      camera: { pos: [-0.34, 0.34, 0.56], target: [-0.34, 0.02, 0.0] },
       pageTurnProgress: 0.0,
       hotspot: {
-        tag: "Acervo IESDE",
-        title: "Exemplares reais do curso",
-        text: "Obras organizadas por área do conhecimento e trilhas de pós-graduação.",
+        tag: "Catálogo IESDE",
+        title: "3 livros em destaque",
+        text: "Clique em qualquer livro para transicionar para a visão do livro aberto.",
       },
     },
     {
-      label: "2. Plano de Estudos",
+      label: "1. Plano de Estudos",
       badge: "SEQUÊNCIA DIDÁTICA",
       title: "Plano de",
       highlight: "Estudos Guiado.",
       description:
         "O livro estrutura sua jornada capítulo a capítulo, na sequência certa para evoluir com segurança.",
-      camera: { pos: [0.28, 0.56, 0.44], target: [0.28, 0.02, 0.0] },
-      pageTurnProgress: 0.48,
+      hint: "Folheando o capítulo · Use os botões para avançar ou voltar ao catálogo.",
+      showCatalog: false,
+      camera: { pos: [0.28, 0.42, 0.42], target: [0.28, 0.02, 0.0] },
+      pageTurnProgress: 0.45,
       hotspot: {
         tag: "Organização",
         title: "Capítulo a capítulo",
@@ -51,13 +60,15 @@ export const SITE_CONFIG = {
       },
     },
     {
-      label: "3. Vídeo & Capítulo",
+      label: "2. Vídeo & Capítulo",
       badge: "FÁCIL DE ACOMPANHAR",
       title: "Texto e Vídeo",
       highlight: "Conectados.",
       description:
         "Cada capítulo do livro traz a aula em vídeo correspondente para assistir, aprofundar e revisar quando precisar.",
-      camera: { pos: [0.34, 0.48, 0.36], target: [0.28, 0.02, 0.0] },
+      hint: "Página virada · Conteúdo impresso integrado à videoaula.",
+      showCatalog: false,
+      camera: { pos: [0.32, 0.38, 0.36], target: [0.28, 0.02, 0.0] },
       pageTurnProgress: 1.0,
       hotspot: {
         tag: "Capítulo 1.3",
@@ -66,13 +77,15 @@ export const SITE_CONFIG = {
       },
     },
     {
-      label: "4. Do Seu Jeito",
+      label: "3. Do Seu Jeito",
       badge: "FLEXIBILIDADE TOTAL",
       title: "Estude",
       highlight: "Do Seu Jeito.",
       description:
         "Aprenda lendo o livro físico, assistindo às videoaulas ou combinando os dois formatos para fixar melhor o conteúdo.",
-      camera: { pos: [0.02, 0.68, 0.72], target: [0.0, 0.02, 0.0] },
+      hint: "Aprendizado híbrido · Ritmo flexível do início ao fim do curso.",
+      showCatalog: false,
+      camera: { pos: [0.28, 0.46, 0.48], target: [0.28, 0.02, 0.0] },
       pageTurnProgress: 1.0,
       hotspot: {
         tag: "Híbrido",
